@@ -11,3 +11,9 @@ sigmaos-polars --help
 
 ## License
 GPL-3.0-or-later
+
+## See Also
+
+Related SigmaOS **data-wrangling** repositories:
+
+- [SigmaOS-airflow](../SigmaOS-airflow/README.md) — Apache Airflow DAG management for SigmaOS
