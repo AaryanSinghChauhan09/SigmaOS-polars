@@ -1,0 +1,5 @@
+[component]
+name = "SigmaOS-polars"
+version = "0.1.0"
+category = "data-wrangling"
+description = "Polars DataFrame pipeline management for SigmaOS"
