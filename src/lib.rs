@@ -131,4 +131,57 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(PolarsError::InvalidOperation(_))));
     }
+
+    #[test]
+    fn test_column_schema_fields_preserved_aaa() {
+        // Arrange / Act
+        let col = ColumnSchema::new("price", ColumnType::Float64, false);
+        // Assert
+        assert_eq!(col.name, "price");
+        assert_eq!(col.col_type, ColumnType::Float64);
+        assert!(!col.nullable);
+    }
+
+    #[test]
+    fn test_pipeline_group_by_and_limit_ops_aaa() {
+        // Arrange
+        let mut p = PolarsPipeline::new("etl", "src.parquet");
+        // Act
+        p.add_operation(PipelineOp::GroupBy(vec!["region".into()]));
+        p.add_operation(PipelineOp::Limit(50));
+        // Assert
+        assert_eq!(p.operations.len(), 2);
+        assert_eq!(p.operations[1], PipelineOp::Limit(50));
+    }
+
+    #[test]
+    fn test_register_multiple_pipelines_aaa() {
+        // Arrange
+        let mut mgr = PolarsManager::new();
+        // Act
+        mgr.register_pipeline(PolarsPipeline::new("p1", "a.csv")).unwrap();
+        mgr.register_pipeline(PolarsPipeline::new("p2", "b.csv")).unwrap();
+        // Assert
+        assert_eq!(mgr.list_pipelines().len(), 2);
+    }
+
+    #[test]
+    fn test_column_type_values_aaa() {
+        // Arrange / Assert
+        assert_eq!(ColumnType::Int64, ColumnType::Int64);
+        assert_ne!(ColumnType::Int64, ColumnType::Utf8);
+        assert_ne!(ColumnType::Boolean, ColumnType::Date);
+    }
+
+    #[test]
+    fn test_pipeline_initial_state_empty_aaa() {
+        // Arrange / Act
+        let p = PolarsPipeline::new("my-pipe", "data/in.csv");
+        // Assert
+        assert_eq!(p.name, "my-pipe");
+        assert_eq!(p.source, "data/in.csv");
+        assert!(p.schema.is_empty());
+        assert!(p.operations.is_empty());
+    }
+
 }
