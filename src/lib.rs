@@ -1,8 +1,8 @@
 #![forbid(unsafe_code)]
 //! SigmaOS Polars integration: DataFrame pipeline configuration and execution tracking.
 
-use thiserror::Error;
 use serde::{Deserialize, Serialize};
+use thiserror::Error;
 
 #[derive(Debug, Error)]
 pub enum PolarsError {
@@ -32,7 +32,11 @@ pub struct ColumnSchema {
 
 impl ColumnSchema {
     pub fn new(name: &str, col_type: ColumnType, nullable: bool) -> Self {
-        Self { name: name.to_string(), col_type, nullable }
+        Self {
+            name: name.to_string(),
+            col_type,
+            nullable,
+        }
     }
 }
 
@@ -55,12 +59,25 @@ pub struct PolarsPipeline {
 
 impl PolarsPipeline {
     pub fn new(name: &str, source: &str) -> Self {
-        Self { name: name.to_string(), source: source.to_string(), schema: Vec::new(), operations: Vec::new() }
+        Self {
+            name: name.to_string(),
+            source: source.to_string(),
+            schema: Vec::new(),
+            operations: Vec::new(),
+        }
     }
-    pub fn add_schema_column(&mut self, col: ColumnSchema) { self.schema.push(col); }
-    pub fn add_operation(&mut self, op: PipelineOp) { self.operations.push(op); }
+    pub fn add_schema_column(&mut self, col: ColumnSchema) {
+        self.schema.push(col);
+    }
+    pub fn add_operation(&mut self, op: PipelineOp) {
+        self.operations.push(op);
+    }
     pub fn validate(&self) -> Result<(), PolarsError> {
-        if self.source.is_empty() { return Err(PolarsError::InvalidOperation("source cannot be empty".into())); }
+        if self.source.is_empty() {
+            return Err(PolarsError::InvalidOperation(
+                "source cannot be empty".into(),
+            ));
+        }
         Ok(())
     }
 }
@@ -70,20 +87,32 @@ pub struct PolarsManager {
 }
 
 impl PolarsManager {
-    pub fn new() -> Self { Self { pipelines: Vec::new() } }
+    pub fn new() -> Self {
+        Self {
+            pipelines: Vec::new(),
+        }
+    }
     pub fn register_pipeline(&mut self, p: PolarsPipeline) -> Result<(), PolarsError> {
         p.validate()?;
         self.pipelines.push(p);
         Ok(())
     }
     pub fn get_pipeline(&self, name: &str) -> Result<&PolarsPipeline, PolarsError> {
-        self.pipelines.iter().find(|p| p.name == name)
+        self.pipelines
+            .iter()
+            .find(|p| p.name == name)
             .ok_or_else(|| PolarsError::PipelineNotFound(name.to_string()))
     }
-    pub fn list_pipelines(&self) -> &[PolarsPipeline] { &self.pipelines }
+    pub fn list_pipelines(&self) -> &[PolarsPipeline] {
+        &self.pipelines
+    }
 }
 
-impl Default for PolarsManager { fn default() -> Self { Self::new() } }
+impl Default for PolarsManager {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 
 #[cfg(test)]
 mod tests {
@@ -95,7 +124,10 @@ mod tests {
         let mut p = PolarsPipeline::new("sales-etl", "data/sales.parquet");
         p.add_schema_column(ColumnSchema::new("revenue", ColumnType::Float64, false));
         p.add_operation(PipelineOp::Filter("revenue > 0".to_string()));
-        p.add_operation(PipelineOp::Sort { column: "revenue".to_string(), ascending: false });
+        p.add_operation(PipelineOp::Sort {
+            column: "revenue".to_string(),
+            ascending: false,
+        });
         // Act
         mgr.register_pipeline(p).unwrap();
         // Assert
@@ -116,7 +148,10 @@ mod tests {
         // Arrange
         let mut p = PolarsPipeline::new("test", "data/test.csv");
         // Act
-        p.add_operation(PipelineOp::Select(vec!["id".to_string(), "name".to_string()]));
+        p.add_operation(PipelineOp::Select(vec![
+            "id".to_string(),
+            "name".to_string(),
+        ]));
         p.add_operation(PipelineOp::Limit(100));
         // Assert
         assert_eq!(p.operations.len(), 2);
@@ -159,8 +194,10 @@ mod tests {
         // Arrange
         let mut mgr = PolarsManager::new();
         // Act
-        mgr.register_pipeline(PolarsPipeline::new("p1", "a.csv")).unwrap();
-        mgr.register_pipeline(PolarsPipeline::new("p2", "b.csv")).unwrap();
+        mgr.register_pipeline(PolarsPipeline::new("p1", "a.csv"))
+            .unwrap();
+        mgr.register_pipeline(PolarsPipeline::new("p2", "b.csv"))
+            .unwrap();
         // Assert
         assert_eq!(mgr.list_pipelines().len(), 2);
     }
@@ -183,5 +220,4 @@ mod tests {
         assert!(p.schema.is_empty());
         assert!(p.operations.is_empty());
     }
-
 }
