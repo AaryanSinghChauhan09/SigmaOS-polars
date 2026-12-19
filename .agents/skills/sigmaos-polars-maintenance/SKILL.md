@@ -1,6 +1,6 @@
 ---
 name: sigmaos-polars-maintenance
-description: Maintain SigmaOS-polars (system): Polars DataFrame pipeline management for SigmaOS
+description: "Maintain SigmaOS-polars (system): Polars DataFrame pipeline management for SigmaOS"
 ---
 
 # SigmaOS-polars Maintenance & Parity Skill
