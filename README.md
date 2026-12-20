@@ -16,4 +16,4 @@ GPL-3.0-or-later
 
 Related SigmaOS **data-wrangling** repositories:
 
-- [SigmaOS-airflow](../SigmaOS-airflow/README.md) — Apache Airflow DAG management for SigmaOS
+- [SigmaOS-airflow](https://github.com/AaryanSinghChauhan09/SigmaOS-airflow) — Apache Airflow DAG management for SigmaOS
