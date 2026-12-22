@@ -6,7 +6,7 @@ Polars DataFrame pipeline management for SigmaOS
 
 SigmaOS-polars is a SigmaOS component. **Category:** data-wrangling
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-polars`
 
 **Depends on:** (none)
 
