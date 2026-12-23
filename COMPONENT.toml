@@ -9,4 +9,4 @@ provides = ["sigmaos-polars"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
