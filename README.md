@@ -1,9 +1,9 @@
 # SigmaOS-polars
 
 - **Description:** Polars DataFrame pipeline management for SigmaOS
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~306 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `sigmaos-polars`
 
 ## CLI
